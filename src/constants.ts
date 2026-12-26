@@ -28,6 +28,12 @@ export const IMAGE_MAX_RETRIES = 2
 // The API blocks a client for about 10 seconds after too many requests.
 export const IMAGE_RETRY_DELAY_MS = 10_000
 
+// Theme
+
+// The script in index.html reads the same key before the first paint.
+export const THEME_STORAGE_KEY = 'theme'
+export const THEME_TOGGLE_LABEL = 'Dark theme'
+
 // Texts
 
 export const ERROR_MESSAGES: Record<ErrorKind, { title: string; text: string }> = {
@@ -64,11 +70,11 @@ export const MISSING_ATTRIBUTE_LABELS = {
 // Styles
 
 export const STATUS_INDICATOR_CLASSES: Record<string, string> = {
-  Alive: 'bg-green-400 shadow-[0_0_8px] shadow-green-400',
-  Dead: 'bg-red-500 shadow-[0_0_8px] shadow-red-500',
+  Alive: 'bg-status-alive shadow-[0_0_8px] shadow-status-alive',
+  Dead: 'bg-status-dead shadow-[0_0_8px] shadow-status-dead',
 }
-export const UNKNOWN_STATUS_INDICATOR_CLASS = 'bg-slate-400'
+export const UNKNOWN_STATUS_INDICATOR_CLASS = 'bg-status-unknown'
 
 export const PAGINATION_BUTTON_CLASS =
-  'h-9 min-w-8 cursor-pointer rounded-lg px-1 text-sm transition focus-visible:outline-2 focus-visible:outline-portal disabled:cursor-not-allowed disabled:opacity-40 sm:min-w-9 sm:px-2'
-export const PAGINATION_BUTTON_INACTIVE_CLASS = 'bg-white/5 enabled:hover:bg-white/15'
+  'h-9 min-w-8 cursor-pointer rounded-lg px-1 text-sm transition focus-visible:outline-2 focus-visible:outline-portal disabled:cursor-not-allowed disabled:opacity-60 sm:min-w-9 sm:px-2'
+export const PAGINATION_BUTTON_INACTIVE_CLASS = 'bg-surface enabled:hover:bg-surface-hover'

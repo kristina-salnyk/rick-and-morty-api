@@ -20,7 +20,7 @@ export function CharacterCard({ character }: { character: Character }) {
   const location = withFallback(character.location?.name, MISSING_ATTRIBUTE_LABELS.location)
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-portal/50 hover:shadow-lg hover:shadow-portal/15">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-portal/50 hover:shadow-lg hover:shadow-portal/15">
       <CharacterImage src={character.image} name={name} />
       <div className="flex flex-1 flex-col gap-2 p-4 wrap-anywhere">
         <h2 className="text-lg leading-tight font-semibold">{name}</h2>
@@ -31,12 +31,12 @@ export function CharacterCard({ character }: { character: Character }) {
           />
           <span>{status}</span>
         </p>
-        <p className="text-sm text-slate-300">
+        <p className="text-sm text-ink-soft">
           {species}
-          <span className="mt-0.5 block text-xs text-slate-400">Gender: {gender}</span>
+          <span className="mt-0.5 block text-xs text-ink-muted">Gender: {gender}</span>
         </p>
-        <p className="mt-auto border-t border-white/10 pt-3 text-sm">
-          <span className="block text-xs text-slate-400">Location</span>
+        <p className="mt-auto border-t border-line pt-3 text-sm">
+          <span className="block text-xs text-ink-muted">Location</span>
           {location}
         </p>
       </div>

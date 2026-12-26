@@ -33,7 +33,7 @@ export function Pagination({ page, totalPages, onChange }: Props) {
       </button>
       {getPageItems(page, totalPages).map((item, index) =>
         item === null ? (
-          <span key={`gap-${index}`} className="min-w-8 text-center text-slate-400">
+          <span key={`gap-${index}`} className="min-w-8 text-center text-ink-muted">
             …
           </span>
         ) : (
@@ -43,7 +43,7 @@ export function Pagination({ page, totalPages, onChange }: Props) {
             aria-label={`Page ${item}`}
             aria-current={item === page ? 'page' : undefined}
             onClick={() => onChange(item)}
-            className={`${PAGINATION_BUTTON_CLASS} ${item === page ? 'bg-portal font-semibold text-space' : PAGINATION_BUTTON_INACTIVE_CLASS}`}
+            className={`${PAGINATION_BUTTON_CLASS} ${item === page ? 'bg-portal font-semibold text-on-portal' : PAGINATION_BUTTON_INACTIVE_CLASS}`}
           >
             {item}
           </button>

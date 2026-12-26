@@ -5,6 +5,7 @@ import { NoResults } from './components/NoResults.tsx'
 import { Pagination } from './components/Pagination.tsx'
 import { SearchField } from './components/SearchField.tsx'
 import { SkeletonGrid } from './components/SkeletonGrid.tsx'
+import { ThemeToggle } from './components/ThemeToggle.tsx'
 import { useCatalogParams } from './hooks/useCatalogParams.ts'
 import { useCharacters } from './hooks/useCharacters.ts'
 
@@ -19,11 +20,12 @@ export default function App() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-4 py-10">
+      <ThemeToggle />
       <header className="mb-10 text-center">
-        <h1 className="bg-linear-to-r from-portal to-teal-300 bg-clip-text pb-2 text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl">
+        <h1 className="bg-linear-to-r from-portal to-title-end bg-clip-text pb-2 text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl">
           Rick and Morty Catalog
         </h1>
-        <p className="mt-1 text-slate-300">Characters from across the multiverse</p>
+        <p className="mt-1 text-ink-soft">Characters from across the multiverse</p>
       </header>
       <main className="flex flex-1 flex-col">
         <SearchField name={name} onSearch={setName} />

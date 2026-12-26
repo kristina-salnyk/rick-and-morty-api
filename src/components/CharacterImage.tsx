@@ -73,7 +73,7 @@ function Placeholder({ name }: { name: string }) {
       role="img"
       aria-label={name}
       viewBox="0 0 300 300"
-      className="absolute inset-0 size-full text-slate-500"
+      className="absolute inset-0 size-full text-ink-muted"
       fill="none"
       stroke="currentColor"
       strokeWidth="6"

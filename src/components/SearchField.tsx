@@ -31,7 +31,7 @@ export function SearchField({ name, onSearch }: Props) {
       autoComplete="off"
       value={text}
       onChange={(event) => setText(event.target.value)}
-      className="mx-auto mb-8 block w-full max-w-md rounded-full border border-white/15 bg-white/5 px-5 py-2.5 placeholder:text-slate-400 focus-visible:outline-2 focus-visible:outline-portal"
+      className="mx-auto mb-8 block w-full max-w-md rounded-full border border-line-strong bg-surface px-5 py-2.5 placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-portal"
     />
   )
 }
