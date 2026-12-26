@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-
-const PRELOAD_MARGIN = '100px'
-const MAX_RETRIES = 2
-// The API blocks a client for about 10 seconds after too many requests.
-const RETRY_DELAY_MS = 10_000
+import {
+  IMAGE_MAX_RETRIES,
+  IMAGE_PRELOAD_MARGIN,
+  IMAGE_RETRY_DELAY_MS,
+  IMAGE_SIZE_PX,
+} from '../constants.ts'
 
 type Props = {
   src?: string | null
@@ -26,18 +27,18 @@ export function CharacterImage({ src, name }: Props) {
         setIsVisible(true)
         observer.disconnect()
       },
-      { rootMargin: PRELOAD_MARGIN },
+      { rootMargin: IMAGE_PRELOAD_MARGIN },
     )
     observer.observe(container)
     return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
-    if (status !== 'failed' || retries >= MAX_RETRIES) return
+    if (status !== 'failed' || retries >= IMAGE_MAX_RETRIES) return
     const timer = setTimeout(() => {
       setRetries(retries + 1)
       setStatus('pending')
-    }, RETRY_DELAY_MS)
+    }, IMAGE_RETRY_DELAY_MS)
     return () => clearTimeout(timer)
   }, [status, retries])
 
@@ -53,8 +54,8 @@ export function CharacterImage({ src, name }: Props) {
           src={isVisible ? src : undefined}
           alt={name}
           aria-hidden={showPlaceholder || undefined}
-          width={300}
-          height={300}
+          width={IMAGE_SIZE_PX}
+          height={IMAGE_SIZE_PX}
           onLoad={() => setStatus('loaded')}
           onError={() => setStatus('failed')}
           className={`absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105 ${

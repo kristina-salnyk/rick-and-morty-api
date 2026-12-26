@@ -1,27 +1,5 @@
 import type { ErrorKind } from '../api.ts'
-
-const MESSAGES: Record<ErrorKind, { title: string; text: string }> = {
-  network: {
-    title: 'Lost connection to the multiverse',
-    text: 'Check your internet connection. If you opened many pages quickly, wait 10 seconds and try again.',
-  },
-  timeout: {
-    title: 'The server is taking too long',
-    text: 'The request timed out. Try again in a moment.',
-  },
-  http: {
-    title: 'The server returned an error',
-    text: 'The characters could not be loaded. Try again in a moment.',
-  },
-  format: {
-    title: 'Unexpected response from the server',
-    text: 'The character data could not be read. Try again in a moment.',
-  },
-  notFound: {
-    title: "This page doesn't exist",
-    text: 'There are no characters in this part of the multiverse.',
-  },
-}
+import { ERROR_MESSAGES } from '../constants.ts'
 
 type Props = {
   kind: ErrorKind
@@ -30,7 +8,7 @@ type Props = {
 }
 
 export function ErrorMessage({ kind, onRetry, onGoToFirstPage }: Props) {
-  const { title, text } = MESSAGES[kind]
+  const { title, text } = ERROR_MESSAGES[kind]
   const isNotFound = kind === 'notFound'
 
   return (

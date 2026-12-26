@@ -1,4 +1,4 @@
-import { PAGE_SIZE } from '../api.ts'
+import { CATALOG_CHARACTERS_PER_PAGE } from '../constants.ts'
 import { CardGrid } from './CardGrid.tsx'
 
 export function SkeletonGrid() {
@@ -13,7 +13,7 @@ export function SkeletonGrid() {
       </p>
       <div aria-hidden="true">
         <CardGrid>
-          {Array.from({ length: PAGE_SIZE }, (_, index) => (
+          {Array.from({ length: CATALOG_CHARACTERS_PER_PAGE }, (_, index) => (
             <li
               key={index}
               className="animate-pulse overflow-hidden rounded-2xl border border-white/10 bg-white/5"

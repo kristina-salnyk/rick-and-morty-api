@@ -1,12 +1,10 @@
+import { PAGINATION_BUTTON_CLASS, PAGINATION_BUTTON_INACTIVE_CLASS } from '../constants.ts'
+
 type Props = {
   page: number
   totalPages: number
   onChange: (page: number) => void
 }
-
-const BUTTON =
-  'h-9 min-w-8 cursor-pointer rounded-lg px-1 text-sm transition focus-visible:outline-2 focus-visible:outline-portal disabled:cursor-not-allowed disabled:opacity-40 sm:min-w-9 sm:px-2'
-const INACTIVE = 'bg-white/5 enabled:hover:bg-white/15'
 
 /** Returns page numbers to show; null stands for a gap. */
 function getPageItems(page: number, totalPages: number): (number | null)[] {
@@ -29,7 +27,7 @@ export function Pagination({ page, totalPages, onChange }: Props) {
         aria-label="Previous page"
         disabled={page <= 1}
         onClick={() => onChange(Math.min(page - 1, totalPages))}
-        className={`${BUTTON} ${INACTIVE}`}
+        className={`${PAGINATION_BUTTON_CLASS} ${PAGINATION_BUTTON_INACTIVE_CLASS}`}
       >
         ← <span className="hidden sm:inline">Prev</span>
       </button>
@@ -45,7 +43,7 @@ export function Pagination({ page, totalPages, onChange }: Props) {
             aria-label={`Page ${item}`}
             aria-current={item === page ? 'page' : undefined}
             onClick={() => onChange(item)}
-            className={`${BUTTON} ${item === page ? 'bg-portal font-semibold text-space' : INACTIVE}`}
+            className={`${PAGINATION_BUTTON_CLASS} ${item === page ? 'bg-portal font-semibold text-space' : PAGINATION_BUTTON_INACTIVE_CLASS}`}
           >
             {item}
           </button>
@@ -56,7 +54,7 @@ export function Pagination({ page, totalPages, onChange }: Props) {
         aria-label="Next page"
         disabled={page >= totalPages}
         onClick={() => onChange(page + 1)}
-        className={`${BUTTON} ${INACTIVE}`}
+        className={`${PAGINATION_BUTTON_CLASS} ${PAGINATION_BUTTON_INACTIVE_CLASS}`}
       >
         <span className="hidden sm:inline">Next</span> →
       </button>

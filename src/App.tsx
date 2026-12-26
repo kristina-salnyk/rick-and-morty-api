@@ -1,14 +1,16 @@
 import { CardGrid } from './components/CardGrid.tsx'
 import { CharacterCard } from './components/CharacterCard.tsx'
 import { ErrorMessage } from './components/ErrorMessage.tsx'
+import { NoResults } from './components/NoResults.tsx'
 import { Pagination } from './components/Pagination.tsx'
+import { SearchField } from './components/SearchField.tsx'
 import { SkeletonGrid } from './components/SkeletonGrid.tsx'
+import { useCatalogParams } from './hooks/useCatalogParams.ts'
 import { useCharacters } from './hooks/useCharacters.ts'
-import { usePageParam } from './hooks/usePageParam.ts'
 
 export default function App() {
-  const [page, setPage] = usePageParam()
-  const { state, totalPages, retry } = useCharacters(page)
+  const { name, page, setPage, setName } = useCatalogParams()
+  const { state, totalPages, retry } = useCharacters(name, page)
 
   const goToPage = (nextPage: number) => {
     setPage(nextPage)
@@ -24,11 +26,13 @@ export default function App() {
         <p className="mt-1 text-slate-300">Characters from across the multiverse</p>
       </header>
       <main className="flex flex-1 flex-col">
+        <SearchField name={name} onSearch={setName} />
         {state.status === 'loading' && <SkeletonGrid />}
         {state.status === 'error' && (
           <ErrorMessage kind={state.kind} onRetry={retry} onGoToFirstPage={() => goToPage(1)} />
         )}
-        {state.status === 'success' && (
+        {state.status === 'success' && state.data.characters.length === 0 && <NoResults />}
+        {state.status === 'success' && state.data.characters.length > 0 && (
           <CardGrid>
             {state.data.characters.map((character) => (
               <li key={character.id}>
@@ -37,7 +41,7 @@ export default function App() {
             ))}
           </CardGrid>
         )}
-        {totalPages !== null && (
+        {totalPages !== null && totalPages > 0 && (
           <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
         )}
       </main>
