@@ -1,5 +1,7 @@
 # Notes
 
+Live site: https://kristina-salnyk.github.io/rick-and-morty-api/
+
 ## Feature 1
 
 ### Prompt
