@@ -36,6 +36,8 @@ export const THEME_TOGGLE_LABEL = 'Dark theme'
 
 // Texts
 
+export const CLOSE_DIALOG_LABEL = 'Close'
+
 export const ERROR_MESSAGES: Record<ErrorKind, { title: string; text: string }> = {
   network: {
     title: 'Lost connection to the multiverse',
@@ -63,8 +65,11 @@ export const MISSING_ATTRIBUTE_LABELS = {
   name: 'Unnamed character',
   status: 'Status unconfirmed',
   species: 'Unidentified species',
+  type: 'Not specified',
   gender: 'Not specified',
+  origin: 'Not recorded',
   location: 'Not recorded',
+  episodes: 'Not recorded',
 }
 
 // Styles

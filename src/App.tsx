@@ -1,5 +1,6 @@
 import { CardGrid } from './components/CardGrid.tsx'
 import { CharacterCard } from './components/CharacterCard.tsx'
+import { CharacterDialog } from './components/CharacterDialog.tsx'
 import { ErrorMessage } from './components/ErrorMessage.tsx'
 import { NoResults } from './components/NoResults.tsx'
 import { Pagination } from './components/Pagination.tsx'
@@ -9,9 +10,16 @@ import { ThemeToggle } from './components/ThemeToggle.tsx'
 import { useCatalogParams } from './hooks/useCatalogParams.ts'
 import { useCharacters } from './hooks/useCharacters.ts'
 
+const toCardButtonId = (characterId: number) => `character-${characterId}`
+
 export default function App() {
-  const { name, page, setPage, setName } = useCatalogParams()
+  const { name, page, openCharacterId, setPage, setName, openCharacter, closeCharacter } =
+    useCatalogParams()
   const { state, totalPages, retry } = useCharacters(name, page)
+  const openedCharacter =
+    state.status === 'success'
+      ? state.data.characters.find((character) => character.id === openCharacterId)
+      : undefined
 
   const goToPage = (nextPage: number) => {
     setPage(nextPage)
@@ -38,7 +46,11 @@ export default function App() {
           <CardGrid>
             {state.data.characters.map((character) => (
               <li key={character.id}>
-                <CharacterCard character={character} />
+                <CharacterCard
+                  character={character}
+                  buttonId={toCardButtonId(character.id)}
+                  onOpen={openCharacter}
+                />
               </li>
             ))}
           </CardGrid>
@@ -47,6 +59,14 @@ export default function App() {
           <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
         )}
       </main>
+      {openedCharacter && (
+        <CharacterDialog
+          key={openedCharacter.id}
+          character={openedCharacter}
+          returnFocusId={toCardButtonId(openedCharacter.id)}
+          onClose={closeCharacter}
+        />
+      )}
     </div>
   )
 }

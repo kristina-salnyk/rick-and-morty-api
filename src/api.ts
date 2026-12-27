@@ -12,8 +12,12 @@ export type Character = {
   name?: Text
   status?: Text
   species?: Text
+  type?: Text
   gender?: Text
+  origin?: { name?: Text } | null
   location?: { name?: Text } | null
+  /** URLs of the episodes with this character. */
+  episode?: unknown[] | null
   image?: Text
 }
 
@@ -53,14 +57,22 @@ function getRange(page: number, count: number) {
 
 const isText = (value: unknown): value is Text => value == null || typeof value === 'string'
 
-// Attributes may be missing: the card shows a fallback for each of them.
+// Attributes may be missing: the card and the dialog show a fallback for each of them.
 function isCharacter(value: unknown): value is Character {
   const item = value as Character | null
   return (
     typeof item?.id === 'number' &&
-    [item.name, item.status, item.species, item.gender, item.location?.name, item.image].every(
-      isText,
-    )
+    [
+      item.name,
+      item.status,
+      item.species,
+      item.type,
+      item.gender,
+      item.origin?.name,
+      item.location?.name,
+      item.image,
+    ].every(isText) &&
+    (item.episode == null || Array.isArray(item.episode))
   )
 }
 

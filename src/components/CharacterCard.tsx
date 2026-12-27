@@ -1,36 +1,37 @@
 import type { Character } from '../api.ts'
-import {
-  MISSING_ATTRIBUTE_LABELS,
-  STATUS_INDICATOR_CLASSES,
-  UNKNOWN_STATUS_INDICATOR_CLASS,
-} from '../constants.ts'
+import { getCharacterTexts } from '../characterTexts.ts'
 import { CharacterImage } from './CharacterImage.tsx'
+import { CharacterStatus } from './CharacterStatus.tsx'
 
-/** The API marks missing data with the word "unknown". */
-function withFallback(value: string | null | undefined, fallback: string): string {
-  const text = value?.trim()
-  return text && text.toLowerCase() !== 'unknown' ? text : fallback
+type Props = {
+  character: Character
+  /** The dialog returns focus to the button with this id. */
+  buttonId: string
+  onOpen: (id: number) => void
 }
 
-export function CharacterCard({ character }: { character: Character }) {
-  const name = withFallback(character.name, MISSING_ATTRIBUTE_LABELS.name)
-  const status = withFallback(character.status, MISSING_ATTRIBUTE_LABELS.status)
-  const species = withFallback(character.species, MISSING_ATTRIBUTE_LABELS.species)
-  const gender = withFallback(character.gender, MISSING_ATTRIBUTE_LABELS.gender)
-  const location = withFallback(character.location?.name, MISSING_ATTRIBUTE_LABELS.location)
+export function CharacterCard({ character, buttonId, onOpen }: Props) {
+  const { name, status, species, gender, location } = getCharacterTexts(character)
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-portal/50 hover:shadow-lg hover:shadow-portal/15">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-portal/50 hover:shadow-lg hover:shadow-portal/15 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-portal">
       <CharacterImage src={character.image} name={name} />
       <div className="flex flex-1 flex-col gap-2 p-4 wrap-anywhere">
-        <h2 className="text-lg leading-tight font-semibold">{name}</h2>
-        <p className="flex items-center gap-2 text-sm">
-          <span
-            aria-hidden="true"
-            className={`size-2.5 shrink-0 rounded-full ${STATUS_INDICATOR_CLASSES[status] ?? UNKNOWN_STATUS_INDICATOR_CLASS}`}
-          />
-          <span>{status}</span>
-        </p>
+        <h2 className="text-lg leading-tight font-semibold">
+          {/* The ::after area makes the whole card clickable. */}
+          <button
+            id={buttonId}
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => onOpen(character.id)}
+            className="block w-full cursor-pointer text-left outline-none after:absolute after:inset-0"
+          >
+            {name}
+          </button>
+        </h2>
+        <div className="text-sm">
+          <CharacterStatus status={status} />
+        </div>
         <p className="text-sm text-ink-soft">
           {species}
           <span className="mt-0.5 block text-xs text-ink-muted">Gender: {gender}</span>
